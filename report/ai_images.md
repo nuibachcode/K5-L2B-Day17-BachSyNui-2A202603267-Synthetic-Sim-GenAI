@@ -1,7 +1,22 @@
 # Ảnh sinh bằng AI
 
-- Model / công cụ:
+- Model / công cụ: Gemini Image Generation (14 ảnh đầu: `g1_01`–`g1_03`, `g2_01`–`g2_02`, `g3_01`–`g3_03`, `g4_01`–`g4_03`, `g5_01`–`g5_03`; và 6 ảnh bổ sung: `g1_04`, `g2_03`, `g2_04`, `g3_04`, `g4_04`, `g5_04`).
 - Prompt (ghi các prompt đã dùng):
-- Số ảnh sinh ra:            Số ảnh giữ lại:
+  - **G1 (`g1_01`–`g1_04`):** `Photorealistic first-person car dashcam photograph looking through a clean windshield onto a Vietnamese residential street... a Vietnamese city bus / passenger coach is parked near the curb, partially blocking the view... a Vietnamese schoolchild with a backpack stepping out onto the road from behind/in front/side of the parked bus...`
+  - **G2 (`g2_01`–`g2_04`):** `Photorealistic first-person car dashcam perspective looking through a rain-streaked windshield on a Vietnamese city street (Hanoi / HCMC / Hue) at night during heavy rain... pedestrians wearing rain ponchos / holding an umbrella crossing the wet asphalt road with vivid reflections...`
+  - **G3 (`g3_01`–`g3_04`):** `Photorealistic first-person car dashcam wide-angle photograph looking down a narrow Vietnamese residential alley (ngo/hem) during daytime... parked cars/small truck along the curb, pedestrians walking, motorbikes, typical Vietnamese shophouses and overhead power lines...`
+  - **G4 (`g4_01`–`g4_04`):** `Photorealistic first-person car dashcam photograph on a Vietnamese road in dense morning fog (g4_01–g4_03) or strong low-angle sun glare/backlight (g4_04)... a Vietnamese bus and cars ahead, pedestrian/cyclist on the roadside shoulder...`
+  - **G5 (`g5_01`–`g5_04`):** `Photorealistic first-person car dashcam photograph on a crowded Vietnamese city intersection/avenue during rush hour... city buses, cars, taxis, dense motorbikes, and pedestrians at a zebra crosswalk or market roadside...`
+- Số ảnh sinh ra: 20            Số ảnh giữ lại: 20 (tất cả 20 ảnh đều đạt chuẩn góc nhìn dashcam và không bị biến dạng nặng, 0 ảnh loại)
 - Lỗi thường gặp ở ảnh AI:
+  - **Chữ tiếng Việt và biển số bị lặp/sai chính tả:** Nhiều biển hiệu cửa hàng, bảng LED xe buýt có chữ vô nghĩa hoặc sai dấu (ví dụ `"TRƯỚT VỈN NHUẬN THẦN HỘI"` ở `g1_02`), và model hay lặp lại mẫu biển số giả `"123.45"` (`29B-123.45` ở `g1_02`, `51H-123.45` ở `g5_01`, `30H-123.45` ở `g5_02`).
+  - **Chi tiết nhỏ ở xa bị bết/dính:** Trong các cảnh giờ tan tầm đông đúc (`g5_01`, `g5_02`, `g5_03`), người đi xe máy và người đi bộ ở xa có xu hướng bị dính vào nhau hoặc mờ chi tiết tay chân, gây khó khăn khi xác định ranh giới từng box.
+  - **Đôi khi xuất hiện chi tiết thừa của nội thất xe:** Một số ảnh có thêm camera hành trình phụ ở góc kính (`g1_02`) hoặc giá đỡ điện thoại trên taplo (`g5_02`), chiếm một phần nhỏ khung hình.
 - So với ảnh CARLA, ảnh AI hơn gì và kém gì:
+  - **Ảnh AI hơn:**
+    - Độ chân thực thị giác và bối cảnh Việt Nam vượt trội: kiến trúc nhà ống, dây điện chằng chịt, biển hiệu tiếng Việt, xe buýt Hà Nội/VinBus, xe máy, áo mưa, nón lá rất sát thực tế ngoài đời mà CARLA (bản đồ Town03 kiểu Âu-Mỹ) không có.
+    - Hiệu ứng thời tiết (hạt mưa dày trên kính lái, phản xạ đèn trên mặt đường ướt ban đêm ở `G2`, sương mù dày ở `G4`) tự nhiên và rõ nét hơn hẳn lô CARLA.
+    - Đa dạng ngoại cảnh, góc độ xe đỗ, trang phục và lứa tuổi người đi bộ (có trẻ em, học sinh đeo cặp).
+  - **Ảnh AI kém:**
+    - Không có ground-truth tự động (bounding box 2D, semantic/instance mask, visibility) như CARLA; phải tốn công gán nhãn thủ công và dễ nhầm ranh giới ở đám đông xa.
+    - Không kiểm soát chính xác được thông số vật lý/hình học (khoảng cách mét, góc FOV chuẩn `90°`, độ cao camera `1.6 m`) và có thể sinh ra lỗi chữ/biển số ảo hoặc chi tiết giải phẫu mờ ở vùng xa.
